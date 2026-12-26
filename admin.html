@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f19">
+  <title>Painel administrativo | CorePay</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0f19;--panel:#111827;--panel-soft:#151c2e;--line:#202a3d;--text:#f4f7fb;--muted:#8995aa;--green:#00e676;--green-soft:rgba(0,230,118,.12);--red:#ff6577;--amber:#f7bd4a;--blue:#75a7ff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}
+    button,a{font:inherit}
+    button{color:inherit}
+    a{color:inherit;text-decoration:none}
+    .app{min-height:100vh}
+    .sidebar{position:fixed;inset:0 auto 0 0;z-index:5;display:flex;width:248px;flex-direction:column;border-right:1px solid var(--line);background:#0e1421;padding:26px 18px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px;font-size:23px;font-weight:800;letter-spacing:-.8px}
+    .brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--green);color:#07120c;font-size:19px}
+    .brand span:last-child{color:var(--green)}
+    .nav-label{padding:0 11px 10px;color:#68758b;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+    .nav{display:grid;gap:5px}
+    .nav a{display:flex;align-items:center;gap:12px;border-radius:9px;padding:11px;color:#a5b0c3;transition:background .18s,color .18s}
+    .nav a:hover,.nav a.active{background:var(--green-soft);color:var(--green)}
+    .nav-icon{width:20px;text-align:center;font-size:16px}
+    .side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+    .side-bottom strong{display:block;font-size:13px}
+    .side-bottom p{margin:5px 0 11px;color:var(--muted);font-size:12px}
+    .online{display:inline-flex;align-items:center;gap:7px;color:#b8c5d7;font-size:11px}
+    .online:before{width:7px;height:7px;border-radius:50%;background:var(--green);content:"";box-shadow:0 0 10px rgba(0,230,118,.6)}
+    .main{margin-left:248px;padding:0 34px 42px}
+    .topbar{display:flex;min-height:83px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
+    .breadcrumb{color:var(--muted);font-size:13px}.breadcrumb strong{color:var(--text);font-weight:600}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .icon-button,.mobile-menu{display:grid;width:38px;height:38px;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+    .icon-button{position:relative;color:#bdc6d5}
+    .icon-button .ping{position:absolute;top:7px;right:7px;width:7px;height:7px;border:1px solid var(--panel);border-radius:50%;background:var(--green)}
+    .profile{display:flex;align-items:center;gap:10px;padding-left:5px}
+    .avatar{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;background:#203448;color:var(--green);font-size:12px;font-weight:700}
+    .profile-name{font-size:12px;font-weight:700}.profile-role{color:var(--muted);font-size:11px}
+    .mobile-menu{display:none}
+    .content{max-width:1420px;margin:0 auto}
+    .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:29px 0 22px}
+    .page-heading h1{margin:0;font-size:25px;letter-spacing:-.6px}
+    .page-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .date-pill{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 12px;color:#bec8d8;font-size:12px;white-space:nowrap}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+    .metric,.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+    .metric{min-height:137px;padding:17px}
+    .metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+    .metric-icon{display:grid;width:34px;height:34px;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:16px}
+    .metric-value{margin:13px 0 5px;font-size:25px;font-weight:700;letter-spacing:-.5px}
+    .metric-note{color:var(--muted);font-size:11px}.positive{color:var(--green)}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:17px;margin-top:18px}
+    .panel{min-width:0;overflow:hidden}
+    .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;border-bottom:1px solid var(--line)}
+    .panel-heading h2{margin:0;font-size:14px}.panel-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}
+    .count{display:inline-grid;min-width:24px;height:23px;place-items:center;border-radius:7px;background:rgba(247,189,74,.13);color:var(--amber);font-size:11px;font-weight:700}
+    .text-link{color:var(--green);font-size:11px;font-weight:700}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+    th{padding:11px 16px;color:#77849a;font-size:10px;font-weight:600;letter-spacing:.45px;text-transform:uppercase}
+    td{padding:12px 16px;border-top:1px solid rgba(32,42,61,.7);font-size:11px}
+    .person{display:flex;align-items:center;gap:9px}
+    .person-avatar{display:grid;width:29px;height:29px;flex:0 0 auto;place-items:center;border-radius:9px;background:#1d293b;color:#aab8ce;font-size:10px;font-weight:700}
+    .person-name{font-size:11px;font-weight:700}.person-sub{color:var(--muted);font-size:10px}
+    .amount{font-weight:700}.muted{color:var(--muted)}
+    .status{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:600}
+    .status:before{width:5px;height:5px;border-radius:50%;background:currentColor;content:""}
+    .status.success{background:rgba(0,230,118,.1);color:var(--green)}.status.pending{background:rgba(247,189,74,.12);color:var(--amber)}.status.failed{background:rgba(255,101,119,.12);color:var(--red)}
+    .method{display:inline-flex;align-items:center;gap:6px;color:#bdc6d5}.method-icon{display:grid;width:20px;height:20px;place-items:center;border-radius:6px;background:#1c2638;font-size:10px}
+    .actions{display:flex;gap:6px}
+    .action{border:1px solid transparent;border-radius:6px;padding:6px 8px;font-size:10px;font-weight:700;cursor:pointer;transition:filter .15s}
+    .action:hover{filter:brightness(1.2)}.approve{background:rgba(0,230,118,.13);color:var(--green)}.reject{background:rgba(255,101,119,.12);color:var(--red)}
+    .withdrawal-row td{padding-top:13px;padding-bottom:13px}
+    .empty-row{text-align:center;color:var(--muted);padding:24px}
+    .lower-panel{margin-top:17px}
+    .table-footer{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+    .toast{position:fixed;right:22px;bottom:22px;z-index:10;max-width:calc(100vw - 32px);transform:translateY(20px);border:1px solid var(--line);border-radius:10px;background:#172132;padding:12px 16px;color:var(--text);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 35px #0005}
+    .toast.show{transform:translateY(0);opacity:1}
+    .overlay{display:none}
+    @media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px;padding-right:22px;padding-left:22px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}.withdrawals-panel{grid-row:1}}
+    @media(max-width:700px){.sidebar{width:min(280px,84vw);transform:translateX(-102%);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.overlay.show{position:fixed;inset:0;z-index:4;display:block;background:rgba(0,0,0,.6)}.main{margin-left:0;padding:0 16px 30px}.topbar{min-height:68px}.mobile-menu{display:grid}.topbar-left{display:flex;align-items:center;gap:10px}.breadcrumb{font-size:12px}.profile-info{display:none}.top-actions{gap:8px}.page-heading{align-items:flex-start;flex-direction:column;margin:23px 0 17px}.page-heading h1{font-size:22px}.date-pill{font-size:11px}.metric{min-height:125px;padding:14px}.metric-value{font-size:22px}.metrics{gap:10px}.content-grid{gap:12px;margin-top:12px}.panel-heading{padding:14px}.table-wrap{overscroll-behavior-x:contain}th,td{padding-right:12px;padding-left:12px}.lower-panel{margin-top:12px}}
+    @media(max-width:380px){.main{padding-right:11px;padding-left:11px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:11px}.metric-value{font-size:20px}.date-pill{white-space:normal}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#inicio" aria-label="CorePay início"><span class="brand-mark">C</span><span>Core<span>Pay</span></span></a>
+      <div class="nav-label">Menu principal</div>
+      <nav class="nav">
+        <a class="active" href="#inicio"><span class="nav-icon">▦</span>Visão geral</a>
+        <a href="#transacoes"><span class="nav-icon">⇄</span>Transações</a>
+        <a href="#saques"><span class="nav-icon">↗</span>Saques</a>
+        <a href="#usuarios"><span class="nav-icon">♙</span>Usuários</a>
+        <a href="#relatorios"><span class="nav-icon">▤</span>Relatórios</a>
+      </nav>
+      <div class="nav-label" style="margin-top:27px">Sistema</div>
+      <nav class="nav"><a href="#configuracoes"><span class="nav-icon">⚙</span>Configurações</a></nav>
+      <div class="side-bottom"><strong>CorePay Admin</strong><p>Painel de gerenciamento da plataforma.</p><span class="online">Sistema operacional</span></div>
+    </aside>
+    <button class="overlay" id="overlay" aria-label="Fechar menu"></button>
+    <main class="main" id="inicio">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="breadcrumb">Painel administrativo <span class="muted">/</span> <strong>Visão geral</strong></div></div>
+        <div class="top-actions"><button class="icon-button" aria-label="Notificações">♧<span class="ping"></span></button><div class="profile"><div class="avatar">AD</div><div class="profile-info"><div class="profile-name">Administrador</div><div class="profile-role">Gestão CorePay</div></div></div></div>
+      </header>
+      <div class="content">
+        <section class="page-heading"><div><h1>Visão geral</h1><p>Acompanhe os indicadores e a atividade da sua plataforma.</p></div><div class="date-pill">◷ &nbsp; Últimos 30 dias</div></section>
+        <section class="metrics" aria-label="Indicadores principais">
+          <article class="metric"><div class="metric-top"><span>Saldo total</span><span class="metric-icon">◈</span></div><div class="metric-value">R$ 128.450,80</div><div class="metric-note"><span class="positive">↗ 12,8%</span> em relação ao mês passado</div></article>
+          <article class="metric"><div class="metric-top"><span>Total de usuários</span><span class="metric-icon">♙</span></div><div class="metric-value">2.847</div><div class="metric-note"><span class="positive">↗ 8,2%</span> em relação ao mês passado</div></article>
+          <article class="metric"><div class="metric-top"><span>Total de transações</span><span class="metric-icon">⇄</span></div><div class="metric-value">18.392</div><div class="metric-note"><span class="positive">↗ 16,4%</span> em relação ao mês passado</div></article>
+          <article class="metric"><div class="metric-top"><span>Saques pendentes</span><span class="metric-icon">◷</span></div><div class="metric-value" id="pendingTotal">3</div><div class="metric-note">Aguardando aprovação</div></article>
+        </section>
+        <div class="content-grid">
+          <section class="panel withdrawals-panel" id="saques">
+            <div class="panel-heading"><div><h2>Saques pendentes</h2><p>Revise as solicitações recentes.</p></div><span class="count" id="pendingBadge">3</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Usuário</th><th>Valor</th><th>Solicitado</th><th>Ações</th></tr></thead><tbody id="withdrawalsBody">
+              <tr class="withdrawal-row"><td><div class="person"><span class="person-avatar">MC</span><div><div class="person-name">Mariana Costa</div><div class="person-sub">mariana@email.com</div></div></div></td><td class="amount">R$ 1.250,00</td><td class="muted">Hoje, 10:42</td><td><div class="actions"><button class="action approve" data-action="approve">Aprovar</button><button class="action reject" data-action="reject">Recusar</button></div></td></tr>
+              <tr class="withdrawal-row"><td><div class="person"><span class="person-avatar">RL</span><div><div class="person-name">Rafael Lima</div><div class="person-sub">rafael@email.com</div></div></div></td><td class="amount">R$ 480,00</td><td class="muted">Hoje, 09:18</td><td><div class="actions"><button class="action approve" data-action="approve">Aprovar</button><button class="action reject" data-action="reject">Recusar</button></div></td></tr>
+              <tr class="withdrawal-row"><td><div class="person"><span class="person-avatar">AS</span><div><div class="person-name">Ana Souza</div><div class="person-sub">ana.s@email.com</div></div></div></td><td class="amount">R$ 2.100,00</td><td class="muted">Ontem, 16:35</td><td><div class="actions"><button class="action approve" data-action="approve">Aprovar</button><button class="action reject" data-action="reject">Recusar</button></div></td></tr>
+            </tbody></table></div>
+            <div class="table-footer">Valores e solicitações exibidos são dados demonstrativos.</div>
+          </section>
+          <section class="panel" id="transacoes">
+            <div class="panel-heading"><div><h2>Últimas transações</h2><p>Atividade recente da plataforma.</p></div><a class="text-link" href="#transacoes">Ver todas →</a></div>
+            <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Valor</th><th>Método</th><th>Status</th></tr></thead><tbody>
+              <tr><td><div class="person"><span class="person-avatar">JP</span><span class="person-name">João Pedro</span></div></td><td class="amount">R$ 249,90</td><td><span class="method"><span class="method-icon">₱</span>Pix</span></td><td><span class="status success">Pago</span></td></tr>
+              <tr><td><div class="person"><span class="person-avatar">BC</span><span class="person-name">Beatriz Costa</span></div></td><td class="amount">R$ 89,00</td><td><span class="method"><span class="method-icon">▰</span>Cartão</span></td><td><span class="status pending">Pendente</span></td></tr>
+              <tr><td><div class="person"><span class="person-avatar">LM</span><span class="person-name">Lucas Martins</span></div></td><td class="amount">R$ 520,00</td><td><span class="method"><span class="method-icon">▤</span>Boleto</span></td><td><span class="status success">Pago</span></td></tr>
+              <tr><td><div class="person"><span class="person-avatar">AF</span><span class="person-name">Amanda Ferreira</span></div></td><td class="amount">R$ 135,50</td><td><span class="method"><span class="method-icon">₱</span>Pix</span></td><td><span class="status failed">Recusado</span></td></tr>
+            </tbody></table></div>
+          </section>
+        </div>
+        <section class="panel lower-panel" id="usuarios">
+          <div class="panel-heading"><div><h2>Usuários</h2><p>Contas cadastradas recentemente.</p></div><a class="text-link" href="#usuarios">Ver todos →</a></div>
+          <div class="table-wrap"><table><thead><tr><th>Usuário</th><th>E-mail</th><th>Cadastro</th><th>Transações</th><th>Status</th></tr></thead><tbody>
+            <tr><td><div class="person"><span class="person-avatar">MC</span><span class="person-name">Mariana Costa</span></div></td><td class="muted">mariana@email.com</td><td class="muted">12 dez, 2026</td><td>48</td><td><span class="status success">Ativo</span></td></tr>
+            <tr><td><div class="person"><span class="person-avatar">RL</span><span class="person-name">Rafael Lima</span></div></td><td class="muted">rafael@email.com</td><td class="muted">10 dez, 2026</td><td>23</td><td><span class="status success">Ativo</span></td></tr>
+            <tr><td><div class="person"><span class="person-avatar">AS</span><span class="person-name">Ana Souza</span></div></td><td class="muted">ana.s@email.com</td><td class="muted">08 dez, 2026</td><td>31</td><td><span class="status pending">Em análise</span></td></tr>
+            <tr><td><div class="person"><span class="person-avatar">JP</span><span class="person-name">João Pedro</span></div></td><td class="muted">joao.p@email.com</td><td class="muted">05 dez, 2026</td><td>16</td><td><span class="status success">Ativo</span></td></tr>
+          </tbody></table></div>
+          <div class="table-footer">Lista demonstrativa de usuários.</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const menuToggle = document.getElementById('menuToggle');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function closeMenu() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      overlay.classList.toggle('show', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    overlay.addEventListener('click', closeMenu);
+    sidebar.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', closeMenu));
+
+    document.getElementById('withdrawalsBody').addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+
+      const row = button.closest('tr');
+      const name = row.querySelector('.person-name').textContent;
+      const action = button.dataset.action === 'approve' ? 'aprovado' : 'recusado';
+      row.remove();
+
+      const remaining = document.querySelectorAll('#withdrawalsBody .withdrawal-row').length;
+      document.getElementById('pendingTotal').textContent = remaining;
+      document.getElementById('pendingBadge').textContent = remaining;
+      if (remaining === 0) {
+        document.getElementById('withdrawalsBody').innerHTML = '<tr><td class="empty-row" colspan="4">Nenhum saque pendente.</td></tr>';
+      }
+
+      toast.textContent = `Solicitação de ${name} ${action}. Esta ação é apenas demonstrativa.`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+  </script>
+</body>
+</html>
