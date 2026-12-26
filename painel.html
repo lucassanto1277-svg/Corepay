@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f19">
+<title>Painel | CorePay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f19;color:#fff;font-family:Arial,sans-serif;min-height:100vh}.wrap{width:min(1120px,100%);margin:0 auto;padding:0 28px}.header{border-bottom:1px solid #20283a;background:#0b0f19}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{color:#fff;text-decoration:none;font-size:27px;font-weight:700}.logo span{color:#00e676}.nav-right{display:flex;align-items:center;gap:18px}.welcome{color:#aab4c8;font-size:14px}.welcome strong{color:#fff}.logout{color:#aab4c8;text-decoration:none;font-size:14px}.logout:hover{color:#00e676}.main{padding-top:38px;padding-bottom:60px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}.eyebrow{color:#00e676;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}.heading h1{font-size:30px;margin:8px 0 0}.heading p{color:#aab4c8;margin:8px 0 0}.badge{background:#13291f;color:#00e676;border:1px solid #1e5035;border-radius:999px;padding:8px 12px;font-size:12px;white-space:nowrap}.balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.balance{background:#151c2e;border:1px solid #222b40;border-radius:16px;padding:24px}.balance.available{background:linear-gradient(135deg,#10251d,#151c2e 75%);border-color:#1d5034}.balance-label{color:#aab4c8;font-size:14px}.balance-value{font-size:32px;font-weight:700;letter-spacing:-.7px;margin:14px 0 8px}.balance-note{color:#8290a8;font-size:13px}.balance.available .balance-value{color:#00e676}.actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 34px;padding:20px 22px;border-radius:16px;background:#151c2e;border:1px solid #222b40}.actions h2{font-size:17px;margin:0 0 5px}.actions p{color:#aab4c8;font-size:13px;margin:0}.button{border:0;border-radius:10px;background:#00e676;color:#07110b;font-weight:700;font-size:14px;padding:13px 18px;cursor:pointer;white-space:nowrap}.button:hover{background:#22f28a}.withdraw-form{display:none;margin:-18px 0 34px;padding:22px;background:#151c2e;border:1px solid #222b40;border-radius:16px}.withdraw-form.open{display:block}.withdraw-form h2{margin:0 0 5px;font-size:18px}.withdraw-form>p{margin:0 0 18px;color:#aab4c8;font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px}.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:700}.field input{width:100%;height:44px;padding:0 12px;border:1px solid #303a50;border-radius:9px;background:#0f1524;color:#fff;font:inherit;outline:none}.field input:focus{border-color:#00e676;box-shadow:0 0 0 3px #00e67622}.fee{font-size:12px;color:#8290a8;margin:14px 0 0}.feedback{min-height:18px;color:#00e676;font-size:13px;margin:12px 0 0}.feedback.error{color:#ff8b8b}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-head h2{font-size:20px;margin:0}.section-head span{font-size:13px;color:#8290a8}.table-wrap{overflow-x:auto;border:1px solid #222b40;border-radius:14px;background:#151c2e}.transactions{width:100%;border-collapse:collapse;min-width:560px;text-align:left}.transactions th,.transactions td{padding:16px 18px;border-bottom:1px solid #222b40}.transactions th{color:#8290a8;font-size:12px;font-weight:600}.transactions td{font-size:14px}.transactions tr:last-child td{border-bottom:0}.transaction-name{font-weight:700}.transaction-sub{display:block;color:#8290a8;font-size:12px;margin-top:4px}.amount.in{color:#00e676;font-weight:700}.amount.out{color:#ffb86b;font-weight:700}.status{display:inline-block;color:#00e676;background:#13291f;border-radius:999px;padding:6px 9px;font-size:11px}.status.pending{color:#ffd27a;background:#302819}.demo{color:#74819a;font-size:12px;line-height:1.5;margin-top:18px}.notice{margin:26px auto;max-width:560px;text-align:center;color:#aab4c8}.notice a{color:#00e676}@media(max-width:700px){.wrap{padding:0 18px}.nav{min-height:68px}.nav-right{gap:12px}.welcome{max-width:150px;text-align:right;line-height:1.4}.main{padding-top:28px}.heading{align-items:flex-start}.heading h1{font-size:26px}.badge{display:none}.balance{padding:19px}.balance-value{font-size:26px}.form-grid{grid-template-columns:1fr 1fr}.form-grid .button{grid-column:1/-1}.actions{align-items:flex-start;flex-direction:column}.transactions th,.transactions td{padding:14px 12px}}@media(max-width:460px){.wrap{padding:0 14px}.logo{font-size:24px}.welcome{max-width:112px;font-size:12px}.logout{font-size:13px}.balances{grid-template-columns:1fr;gap:12px}.balance-value{margin:10px 0 6px}.form-grid{grid-template-columns:1fr}.form-grid .button{grid-column:auto}.heading h1{font-size:24px}.main{padding-bottom:38px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap nav"><a class="logo" href="index.html">Core<span>Pay</span></a><div class="nav-right"><p class="welcome">Olá, <strong id="user-name">...</strong></p><a class="logout" id="logout" href="login.html">Sair</a></div></div></header>
+<main class="wrap main" id="dashboard" hidden>
+<section class="heading"><div><p class="eyebrow">Visão geral</p><h1>Seu painel</h1><p>Acompanhe seus recebimentos e saques.</p></div><span class="badge">● Conta de demonstração</span></section>
+<section class="balances" aria-label="Saldos">
+<article class="balance available"><p class="balance-label">Saldo disponível</p><p class="balance-value" id="available">R$ 0,00</p><p class="balance-note">Disponível para saque</p></article>
+<article class="balance"><p class="balance-label">Saldo pendente</p><p class="balance-value" id="pending">R$ 0,00</p><p class="balance-note">Recebimentos em processamento</p></article>
+</section>
+<section class="actions"><div><h2>Precisa transferir seu saldo?</h2><p>Solicite um saque diretamente para uma chave Pix.</p></div><button class="button" id="show-withdraw" type="button">Solicitar saque Pix</button></section>
+<form class="withdraw-form" id="withdraw-form">
+<h2>Novo saque via Pix</h2><p>A taxa demonstrativa é de 20% sobre o valor solicitado.</p>
+<div class="form-grid"><div class="field"><label for="amount">Valor do saque</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div><div class="field"><label for="pix-key">Chave Pix</label><input id="pix-key" name="pix-key" type="text" maxlength="120" placeholder="E-mail, telefone ou chave" required></div><button class="button" type="submit">Confirmar saque</button></div>
+<p class="fee" id="fee-note">Informe o valor para ver o líquido após a taxa.</p><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+</form>
+<section aria-labelledby="transactions-title"><div class="section-head"><h2 id="transactions-title">Transações recentes</h2><span>Dados de exemplo</span></div><div class="table-wrap"><table class="transactions"><thead><tr><th>Transação</th><th>Data</th><th>Status</th><th>Valor</th></tr></thead><tbody id="transactions"></tbody></table></div></section>
+<p class="demo">Demonstração de interface: saldos e transações são fictícios. Cadastro e autenticação são armazenados apenas neste navegador e não devem ser usados para dados reais.</p>
+</main>
+<script>
+const users = JSON.parse(localStorage.getItem('corepayUsers') || '[]');
+const sessionEmail = sessionStorage.getItem('corepaySessionEmail');
+const user = Array.isArray(users) ? users.find((item) => item.email === sessionEmail) : null;
+if (!user) {
+  window.location.replace('login.html');
+} else {
+  document.getElementById('dashboard').hidden = false;
+  document.getElementById('user-name').textContent = user.name;
+  document.getElementById('logout').addEventListener('click', () => sessionStorage.removeItem('corepaySessionEmail'));
+  const stateKey = 'corepayDashboard:' + user.email;
+  const initialState = {
+    available: 325075,
+    pending: 48000,
+    transactions: [
+      { name: 'Venda #CP-2084', detail: 'Pagamento via Pix', date: 'Hoje, 10:42', status: 'Aprovado', amount: 24990, kind: 'in' },
+      { name: 'Venda #CP-2083', detail: 'Pagamento via Cartão', date: 'Hoje, 09:18', status: 'Pendente', amount: 58900, kind: 'in', pending: true },
+      { name: 'Venda #CP-2082', detail: 'Pagamento via Pix', date: 'Ontem, 16:05', status: 'Aprovado', amount: 8750, kind: 'in' }
+    ]
+  };
+  let state;
+  try {
+    const saved = localStorage.getItem(stateKey);
+    state = saved ? JSON.parse(saved) : initialState;
+    if (!state || !Number.isInteger(state.available) || !Number.isInteger(state.pending) || !Array.isArray(state.transactions)) throw new Error('Dados do painel inválidos.');
+  } catch (error) {
+    document.getElementById('feedback').textContent = error.message || 'Não foi possível carregar o painel.';
+    document.getElementById('feedback').classList.add('error');
+    state = initialState;
+  }
+  const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const render = () => {
+    document.getElementById('available').textContent = money(state.available);
+    document.getElementById('pending').textContent = money(state.pending);
+    const tbody = document.getElementById('transactions');
+    tbody.replaceChildren();
+    state.transactions.forEach((transaction) => {
+      const row = document.createElement('tr');
+      const description = document.createElement('td');
+      const name = document.createElement('span');
+      name.className = 'transaction-name';
+      name.textContent = transaction.name;
+      description.append(name);
+      if (transaction.detail) {
+        const detail = document.createElement('span');
+        detail.className = 'transaction-sub';
+        detail.textContent = transaction.detail;
+        description.append(detail);
+      }
+      const date = document.createElement('td');
+      date.textContent = transaction.date;
+      const statusCell = document.createElement('td');
+      const status = document.createElement('span');
+      status.className = 'status' + (transaction.pending ? ' pending' : '');
+      status.textContent = transaction.status;
+      statusCell.append(status);
+      const amount = document.createElement('td');
+      amount.className = 'amount ' + transaction.kind;
+      amount.textContent = (transaction.kind === 'in' ? '+' : '−') + money(transaction.amount);
+      row.append(description, date, statusCell, amount);
+      tbody.append(row);
+    });
+  };
+  const showWithdraw = document.getElementById('show-withdraw');
+  const withdrawForm = document.getElementById('withdraw-form');
+  const amountInput = document.getElementById('amount');
+  const feedback = document.getElementById('feedback');
+  const feeNote = document.getElementById('fee-note');
+  showWithdraw.addEventListener('click', () => {
+    withdrawForm.classList.toggle('open');
+    if (withdrawForm.classList.contains('open')) amountInput.focus();
+  });
+  amountInput.addEventListener('input', () => {
+    const cents = Math.round(Number(amountInput.value) * 100);
+    feeNote.textContent = cents > 0 ? 'Você recebe ' + money(cents - Math.round(cents * 0.2)) + ' após a taxa de 20%.' : 'Informe o valor para ver o líquido após a taxa.';
+  });
+  withdrawForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    feedback.textContent = '';
+    feedback.classList.remove('error');
+    const amount = Math.round(Number(amountInput.value) * 100);
+    const pixKey = document.getElementById('pix-key').value.trim();
+    if (!Number.isSafeInteger(amount) || amount <= 0 || !pixKey) {
+      feedback.textContent = 'Informe um valor válido e uma chave Pix.';
+      feedback.classList.add('error');
+      return;
+    }
+    if (amount > state.available) {
+      feedback.textContent = 'O valor excede seu saldo disponível.';
+      feedback.classList.add('error');
+      return;
+    }
+    const fee = Math.round(amount * 0.2);
+    state.available -= amount;
+    state.transactions.unshift({ name: 'Saque via Pix', detail: 'Líquido ' + money(amount - fee) + ' · chave ' + pixKey, date: 'Agora', status: 'Pendente', amount, kind: 'out', pending: true });
+    try {
+      localStorage.setItem(stateKey, JSON.stringify(state));
+    } catch (error) {
+      state.available += amount;
+      state.transactions.shift();
+      feedback.textContent = 'Não foi possível salvar o saque neste navegador.';
+      feedback.classList.add('error');
+      return;
+    }
+    render();
+    feedback.textContent = 'Saque demonstrativo registrado. O valor foi descontado do saldo disponível.';
+    withdrawForm.reset();
+    feeNote.textContent = 'Informe o valor para ver o líquido após a taxa.';
+  });
+  render();
+}
+</script>
+</body>
+</html>
